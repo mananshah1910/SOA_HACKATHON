@@ -1,0 +1,35 @@
+{
+  "contractName": "auth-login-and-validate-contract",
+  "producer": "AUTH-SERVICE",
+  "consumers": ["API-GATEWAY", "ORDER-SERVICE", "RESTAURANT-SERVICE", "PAYMENT-SERVICE"],
+  "login": {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "request": {
+      "usernameOrEmail": "customer1",
+      "password": "Customer@123"
+    },
+    "expectedStatus": 200,
+    "expectedResponseFields": [
+      "success",
+      "data.accessToken",
+      "data.refreshToken",
+      "data.tokenType",
+      "data.expiresInMs",
+      "data.user.id",
+      "data.user.username",
+      "data.user.email",
+      "data.user.role"
+    ]
+  },
+  "validate": {
+    "method": "GET",
+    "path": "/api/auth/validate",
+    "expectedStatus": 200,
+    "expectedResponse": {
+      "valid": true,
+      "username": "customer1",
+      "role": "CUSTOMER"
+    }
+  }
+}

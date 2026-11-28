@@ -103,10 +103,22 @@ flowchart LR
 
 ---
 
+## Testing Pyramid (Unit + Integration + Contract Testing)
+
+| Test Category | Coverage | Test Classes |
+| :--- | :--- | :--- |
+| **Unit Tests** | JWT signing/validation, Gateway filter logic, Auth service & Welcome Email SMTP/fallback, Restaurant stock rollback, Order workflow state machine, Payment idempotency & refunds | `JwtTokenProviderTest`, `JwtAuthenticationGlobalFilterTest`, `AuthServiceUnitTest`, `WelcomeEmailServiceUnitTest`, `RestaurantServiceUnitTest`, `PaymentServiceUnitTest`, `OrderStatusUnitTest` |
+| **Integration Tests** | Full `@SpringBootTest` + `MockMvc` + H2 JPA persistence, Spring Security RBAC (`401`/`403`), end-to-end CRUD (`POST`/`GET`/`PUT`/`PATCH`/`DELETE`), Eureka context boot | `EurekaServerApplicationTests`, `AuthIntegrationTest`, `RestaurantIntegrationTest`, `PaymentIntegrationTest`, `OrderIntegrationTest` |
+| **Contract Tests (Producer & Consumer)** | JSON API contract specs (`src/test/resources/contracts/*.json`) verified against live Producers (`AUTH-SERVICE`, `PAYMENT-SERVICE`, `RESTAURANT-SERVICE`) and HTTP Contract Stubs consumed by `API-GATEWAY`, `RESTAURANT-SERVICE`, and `ORDER-SERVICE` | `AuthProducerContractTest`, `GatewayAuthContractTest`, `PaymentProducerContractTest`, `PaymentConsumerContractTest`, `RestaurantProducerContractTest`, `RestaurantConsumerContractTest` |
+
+---
+
 ## Build, Test & Run
 
-### 1. Run All Unit & Integration Tests
+### 1. Run Complete Unit + Integration + Contract Test Suite
 ```bash
+./scripts/review3-test-report.sh
+# or directly via Maven:
 mvn test
 ```
 
@@ -114,7 +126,7 @@ mvn test
 ```bash
 chmod +x scripts/*.sh
 ./scripts/start-local.sh
-./scripts/smoke-test.sh
+./scripts/review2-demo.sh
 # When finished:
 ./scripts/stop-local.sh
 ```

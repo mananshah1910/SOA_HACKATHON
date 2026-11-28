@@ -1,0 +1,59 @@
+{
+  "contractName": "restaurant-fulfill-and-release-contract",
+  "producer": "RESTAURANT-SERVICE",
+  "consumer": "ORDER-SERVICE",
+  "fulfillOrder": {
+    "method": "POST",
+    "path": "/api/restaurants/1/fulfill-order",
+    "request": {
+      "orderNumber": "ORD-CONTRACT-900",
+      "customerId": 3,
+      "paymentMethod": "UPI",
+      "idempotencyKey": "PAY-ORD-CONTRACT-900",
+      "simulatePaymentFailure": false,
+      "items": [
+        { "menuItemId": 1, "quantity": 2 }
+      ]
+    },
+    "expectedStatus": 200,
+    "responseExample": {
+      "success": true,
+      "message": "Order validated and payment processed via Restaurant Service.",
+      "data": {
+        "restaurantId": 1,
+        "restaurantName": "Spice Route Kitchen",
+        "estimatedDeliveryMinutes": 25,
+        "totalAmount": 640.00,
+        "validatedItems": [
+          {
+            "menuItemId": 1,
+            "itemName": "Paneer Tikka Masala",
+            "unitPrice": 320.00,
+            "quantity": 2,
+            "lineTotal": 640.00
+          }
+        ],
+        "payment": {
+          "paymentId": 501,
+          "transactionReference": "TXN-CONTRACT-501",
+          "orderNumber": "ORD-CONTRACT-900",
+          "amount": 640.00,
+          "paymentMethod": "UPI",
+          "status": "SUCCESS",
+          "failureReason": null
+        }
+      }
+    }
+  },
+  "releaseStock": {
+    "method": "POST",
+    "path": "/api/restaurants/1/menu/release-stock",
+    "request": {
+      "orderNumber": "ORD-CONTRACT-900",
+      "items": [
+        { "menuItemId": 1, "quantity": 2 }
+      ]
+    },
+    "expectedStatus": 200
+  }
+}

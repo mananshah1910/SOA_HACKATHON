@@ -1,0 +1,41 @@
+{
+  "contractName": "payment-process-and-refund-contract",
+  "producer": "PAYMENT-SERVICE",
+  "consumers": ["RESTAURANT-SERVICE", "ORDER-SERVICE"],
+  "process": {
+    "method": "POST",
+    "path": "/api/payments/process",
+    "request": {
+      "orderNumber": "ORD-CONTRACT-001",
+      "customerId": 3,
+      "restaurantId": 1,
+      "amount": 640.00,
+      "paymentMethod": "UPI",
+      "idempotencyKey": "PAY-ORD-CONTRACT-001",
+      "simulateFailure": false
+    },
+    "expectedStatus": 201,
+    "responseExample": {
+      "success": true,
+      "message": "Payment processed successfully.",
+      "data": {
+        "paymentId": 1,
+        "transactionReference": "TXN-CONTRACT001",
+        "orderNumber": "ORD-CONTRACT-001",
+        "amount": 640.00,
+        "paymentMethod": "UPI",
+        "status": "SUCCESS",
+        "failureReason": null
+      }
+    }
+  },
+  "refund": {
+    "method": "POST",
+    "pathTemplate": "/api/payments/{id}/refund",
+    "request": {
+      "reason": "Order cancelled by customer"
+    },
+    "expectedStatus": 200,
+    "expectedPaymentStatus": "REFUNDED"
+  }
+}
